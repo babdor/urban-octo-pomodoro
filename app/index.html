@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pomodoro Flow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Pomodoro Flow</h1>
+      <p class="tagline">Stay focused. Stay flowing.</p>
+    </header>
+
+    <main>
+      <!-- Timer Panel -->
+      <div class="panel timer-panel">
+        <div class="mode-selector">
+          <button class="mode-btn active" data-mode="work">Work</button>
+          <button class="mode-btn" data-mode="short-break">Short Break</button>
+          <button class="mode-btn" data-mode="long-break">Long Break</button>
+        </div>
+
+        <div class="timer-display">
+          <svg class="progress-ring" viewBox="0 0 220 220">
+            <circle class="ring-bg" cx="110" cy="110" r="96"/>
+            <circle class="ring-fill" cx="110" cy="110" r="96"/>
+          </svg>
+          <div class="time-text">
+            <span id="timer">25:00</span>
+            <small id="session-label">Focus Time</small>
+          </div>
+        </div>
+
+        <div class="timer-controls">
+          <button id="start-btn" class="btn-primary">Start</button>
+          <button id="reset-btn" class="btn-ghost">Reset</button>
+        </div>
+
+        <div class="session-dots">
+          <span class="dot active" id="dot-1"></span>
+          <span class="dot" id="dot-2"></span>
+          <span class="dot" id="dot-3"></span>
+          <span class="dot" id="dot-4"></span>
+          <span class="dot-label">Round <strong id="session-count">1</strong> of 4</span>
+        </div>
+      </div>
+
+      <!-- YouTube Panel -->
+      <div class="panel youtube-panel">
+        <div class="playlist-header">
+          <h2>YouTube Playlist</h2>
+          <label class="toggle-row" title="Auto-play during work, pause during breaks">
+            <span>Auto-control</span>
+            <div class="toggle">
+              <input type="checkbox" id="auto-control" checked>
+              <span class="slider"></span>
+            </div>
+          </label>
+        </div>
+
+        <div class="playlist-input">
+          <input type="text" id="playlist-url"
+            placeholder="Paste a YouTube URL or playlist ID…">
+          <button id="load-btn" class="btn-primary">Load</button>
+        </div>
+
+        <div id="player-wrap">
+          <div id="player"></div>
+          <div id="player-placeholder">
+            <div class="placeholder-icon">▶</div>
+            <p>Paste any YouTube link and hit <strong>Load</strong></p>
+            <ul class="help-list">
+              <li><span class="tag">video</span> youtube.com/watch?v=…</li>
+              <li><span class="tag">playlist</span> youtube.com/playlist?list=…</li>
+              <li><span class="tag">both</span> watch?v=…&amp;list=… plays the full playlist</li>
+              <li><span class="tag">bare ID</span> paste just the video or playlist ID</li>
+            </ul>
+            <p class="help-tip">Enable <strong>Auto-control</strong> to play/pause with the timer</p>
+          </div>
+        </div>
+
+        <div class="player-controls">
+          <button id="prev-btn" class="player-ctrl-btn" title="Previous (keyboard: P)">&#9664;&#9664; Prev</button>
+          <button id="next-btn" class="player-ctrl-btn" title="Next (keyboard: N)">Next &#9654;&#9654;</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Video Queue -->
+    <div class="panel queue-panel">
+      <div class="queue-header">
+        <h2>Up Next</h2>
+        <span id="queue-count" class="queue-count"></span>
+      </div>
+      <div class="queue-input-row">
+        <input type="text" id="queue-input" placeholder="Paste a YouTube video URL to add to the queue…">
+        <button id="queue-add-btn" class="btn-primary">Add</button>
+      </div>
+      <ul class="queue-list" id="queue-list">
+        <li class="queue-empty">Queue is empty — add videos above and they'll play in order</li>
+      </ul>
+
+      <div class="recent-section" id="recent-section">
+        <h3 class="recent-heading">Recently Played</h3>
+        <ul class="recent-list" id="recent-list"></ul>
+      </div>
+    </div>
+
+    <!-- Settings Drawer -->
+    <button class="settings-toggle" id="settings-toggle">⚙ Settings</button>
+    <div class="settings-panel" id="settings-panel">
+      <h3>Timer Settings</h3>
+      <div class="setting-row">
+        <label for="work-duration">Work (min)</label>
+        <input type="number" id="work-duration" value="25" min="1" max="90">
+      </div>
+      <div class="setting-row">
+        <label for="short-break-duration">Short Break (min)</label>
+        <input type="number" id="short-break-duration" value="5" min="1" max="30">
+      </div>
+      <div class="setting-row">
+        <label for="long-break-duration">Long Break (min)</label>
+        <input type="number" id="long-break-duration" value="15" min="1" max="60">
+      </div>
+      <div class="setting-row">
+        <label for="auto-start">Auto-start next phase</label>
+        <div class="toggle">
+          <input type="checkbox" id="auto-start">
+          <span class="slider"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script async src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
